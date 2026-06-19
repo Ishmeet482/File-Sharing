@@ -1,0 +1,249 @@
+<!DOCTYPE struts PUBLIC
+"-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+"http://struts.apache.org/dtds/struts-2.0.dtd">
+
+<struts>
+    <!-- Configuration for the default package. -->
+    <constant name="struts.devMode" value="true"></constant>  
+    <package name="default"  extends="struts-default">
+        <result-types>
+            <result-type name="tiles" class="org.apache.struts2.views.tiles.TilesResult" default="false" /> 
+        </result-types>
+
+        <action name="login" class="com.loginAction" method="execute">
+            <result name="success" type="tiles">/home</result> 
+            <result name="fail">/Login.jsp</result> 
+        </action>
+        <action name="Forgetpassword" class="com.ForgetpasswordAction">
+            <result name="success">/Login.jsp</result> 
+            <result name="fail">/forgetpassword.jsp</result> 
+            <result name="error">/error.jsp</result>
+        </action>
+        <action name="Register" class="com.RegisterAction">
+            <result name="success">/Login.jsp</result> 
+            <result name="fail">/Register.jsp</result> 
+            <result name="error">/error.jsp</result>
+        </action>
+        
+        <action name="LoginFrom">
+            <result>Login.jsp</result> 
+        </action>
+
+        <action name="UploadFrom">
+            <result name="success" type="tiles">/upload</result>            
+        </action>
+        
+        <action name="Addcircle" class="com.AddAction" >
+            <result name="success" type="tiles">/circle</result>
+            <result name="fail" type="tiles">/error.jsp</result>
+        </action>
+        <action name="Searchuser" class="com.AddAction" method="searchuser">
+            <result name="success" type="tiles">/circle</result>
+            <result name="fail" type="tiles">/error.jsp</result>
+        </action>
+        <action name="Searchuserfile" class="com.SearchUserFileAction">
+            <result name="successuser" type="tiles">/circle</result>
+            <result name="successfile" type="tiles">/searchview</result>
+            <result name="fail" type="tiles">/error.jsp</result>
+        </action>
+        <action name="Searchbyadmin">
+            <result name="success" type="tiles">/searchbyadmin</result>
+        </action>
+        <action name="Myprofile" class="com.viewAction" method="execute">
+            <result name="success" type="tiles">/myprofile</result> 
+            <result name="fail" type="tiles">/Login.jsp</result> 
+        </action>
+                
+        <action name="Myprofile" class="com.viewAction" method="execute">
+            <result name="success" type="tiles">/myprofile</result> 
+            <result name="fail" type="tiles">/Login.jsp</result> 
+        </action>
+        <action name="Logout" class="com.LogoutAction">  
+            <result name="success">/index.jsp</result>  
+        </action>  
+
+        <action name="Uploadphoto" class="com.UploadAction" >  
+            <result name="success" type="redirect">/Myprofile</result>  
+            <result name="fail">/error.jsp</result>  
+        </action> 
+                
+        <action name="Editprofile" class="com.EditAction" >  
+            <result name="success" type="redirect">/Myprofile</result>  
+            <result name="fail">/error.jsp</result>  
+        </action> 
+        <action name="Changepassword" class="com.EditAction" method="changepassword">  
+            <result name="success" type="redirect">/Myprofile</result>  
+            <result name="fail">/error.jsp</result>  
+        </action> 
+        <action name="Mailbox" class="com.MailAction">
+            <result name="success" type="tiles">/mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+
+        <action name="Uploadfile" class="com.FileuploadAction">             
+            <result name="success" type="redirect">/home</result>
+            <result name="fail">/upload</result>
+        </action>
+        
+        <action name="Removefile" class="com.FileuploadAction" method ="removefile">
+            <result name="success" type="redirect">/Myprofile?UserName=${username}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        
+        <action name="Sendemail" class="com.SendemailAction">
+            <result name="success" type="redirect">/Mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Reportuser" class="com.SendemailAction">
+            <result name="success" type="redirect">/Myprofile</result>
+            <result name="fail">/error.jsp</result>
+        </action>    
+        <action name="Sentmail" class="com.MailAction" method="sentmail">
+            <result name="success" type="tiles">/mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+       
+       <action name="Importantmail" class="com.MailAction" method="importantmail">
+            <result name="success" type="tiles">/mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        
+        <action name="viewemail" class="com.ViewMailAction">
+            <result name="success" type="tiles">/viewemail</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+       
+        <action name="ViewProfile" class="com.ViewProfileAction">
+            <result name="success" type="tiles">/ViewProfile</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Addtocircle" class="com.AddtocircleAction">
+            <result name="success" type="redirect">/Addcircle</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Removefromcircle" class="com.RemovefromcircleAction">
+            <result name="success" type="redirect">/Addcircle</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Addtocircle1" class="com.AddtocircleAction">
+            <result name="success" type="redirect">/ViewProfile?UserName=${username2}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Removefromcircle1" class="com.RemovefromcircleAction">
+            <result name="success" type="redirect">/ViewProfile?UserName=${username2}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Removefromcircle2" class="com.RemovefromcircleAction">
+            <result name="success" type="redirect">/Myprofile</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="addtolike" class="com.AddtocircleAction" method ="like">
+            <result name="success" type="redirect">/ViewProfile?UserName=${username2}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="addtounlike" class="com.RemovefromcircleAction" method ="unlike">
+            <result name="success" type="redirect">/ViewProfile?UserName=${username2}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="fileview" class="com.fileviewAction">
+            <result name="success" type="tiles">/Fileview</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="fileviewRe" class="com.fileviewActionRe">
+            <result name="success" type="tiles">/Fileview</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="downloadfile" class="com.DownloadAction">
+            <result name="success" type="redirect">/fileview</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        
+        <action name="search" class="com.SearchAction">
+            <result name="success" type="tiles">/searchview</result>
+            <result name="fail" type="tiles">/error.jsp</result>
+        </action>
+        
+        <action name="searchtags" class="com.SearchtagsAction">
+            <result name="success" type="tiles">/searchview</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        
+        <action name="Popular" class="com.SearchtagsAction" method="popular">
+            <result name="success" type="tiles">/searchview</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Recently" class="com.SearchtagsAction" method="recent">
+            <result name="success" type="tiles">/searchview</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        
+        <action name="likefile" class="com.LikeRe">
+            <result name="success" type="redirect">/fileviewRe?fileid=${idfiles}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="unlikefile" class="com.UnlikeRe">
+            <result name="success" type="redirect">/fileviewRe?fileid=${idfiles}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="recommendfile" class="com.LikeRe" method="recommended">
+            <result name="success" type="redirect">/fileviewRe?fileid=${idfiles}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="home" class="com.loginAction" method="selectcircle">
+            <result name="success" type="tiles">/home</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Setnewtimestamp" class="com.SetnewtimestampAction">
+            <result name="success" type="redirect">/home</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="comment" class="com.CommentAction">
+            <result name="success" type="redirect">/fileviewRe?fileid=${idfiles}#comments</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Addforumquestion" class="com.AddForumQuestionAction">
+            <result name="success" type="redirect">/Forum</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Forum" class="com.ForumAction">
+            <result name="success" type="tiles">/viewforumquestion</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Questioncomments" class="com.QuestionCommentAction">
+            <result name="success" type="tiles">/viewquestioncomments</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Addanswertoquestion" class="com.AddAnswerAction">
+            <result name="success" type="redirect">/Questioncomments?idforumquestion=${idforumquestion}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Updateimportantmail" class="com.MailAction" method="updateimportantmail">
+            <result name="success" type="redirect">/Mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Starredmail" class="com.MailAction" method="starredmail">
+            <result name="success" type="tiles">/mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Spammail" class="com.MailAction" method="spammail">
+            <result name="success" type="tiles">/mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Updatestarredmail" class="com.MailAction" method="updatestarredmail">
+            <result name="success" type="redirect">/Mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="Allread" class="com.MailAction" method="allread">
+            <result name="success" type="redirect">/Mailbox</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="activatedeactivate" class="com.ActivateDeactivateAction">
+            <result name="success" type="redirect">/Myprofile</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+        <action name="enabledisable" class="com.EnableDisableAction">
+            <result name="success" type="redirect">/ViewProfile?UserName=${username}</result>
+            <result name="fail">/error.jsp</result>
+        </action>
+    </package>     
+</struts>
